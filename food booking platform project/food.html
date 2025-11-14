@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Booking Platform</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+        }
+        header {
+            background: #fc8019;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        header h2 { margin: 0; }
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .hero {
+            background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1400&q=60') no-repeat center/cover;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            font-size: 32px;
+            font-weight: bold;
+        }
+        .container {
+            padding: 20px 40px;
+        }
+        .restaurant-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .card:hover {
+            transform: scale(1.03);
+        }
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 15px;
+        }
+        .btn {
+            display: inline-block;
+            background: #fc8019;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        .cart-box {
+            margin-top: 40px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>FoodieHub</h2>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Restaurants</a>
+            <a href="#">Cart</a>
+        </nav>
+    </header>
+
+    <div class="hero">Order Your Favourite Food</div>
+
+    <div class="container">
+        <h2>Popular Restaurants</h2>
+        <div class="restaurant-list" id="restaurantList"></div>
+
+        <div class="cart-box">
+            <h3>Cart Items</h3>
+            <ul id="cart"></ul>
+        </div>
+    </div>
+
+    <script>
+        const restaurants = [
+            { name: "Burger Palace", img: "https://images.unsplash.com/photo-1550547660-d9450f859349", item: "Burger", price: 120 },
+            { name: "Pizza World", img: "https://images.unsplash.com/photo-1601924576360-4c8b18b8b3c6", item: "Pizza", price: 250 },
+            { name: "Biryani House", img: "https://images.unsplash.com/photo-1603898037225-1d4a8dfb3647", item: "Biryani", price: 180 },
+            { name: "Roll Express", img: "https://images.unsplash.com/photo-1601050690597-df3a21c1a9cc", item: "Kathi Roll", price: 90 }
+        ];
+
+        const container = document.getElementById("restaurantList");
+        const cart = document.getElementById("cart");
+
+        let cartItems = [];
+
+        restaurants.forEach((r, index) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <img src="${r.img}" />
+                <div class="card-body">
+                    <h3>${r.name}</h3>
+                    <p>Special: ${r.item}</p>
+                    <p>Price: ₹${r.price}</p>
+                    <a class="btn" onclick="addToCart(${index})">Add to Cart</a>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        function addToCart(index) {
+            cartItems.push(restaurants[index]);
+            renderCart();
+        }
+
+        function renderCart() {
+            cart.innerHTML = "";
+            cartItems.forEach((item) => {
+                const li = document.createElement("li");
+                li.textContent = `${item.item} - ₹${item.price}`;
+                cart.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
